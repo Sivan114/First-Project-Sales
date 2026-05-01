@@ -1,1 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Navigator Pro | ניתוח מכירות חכם</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Load Lucide icons library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tableau-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .tableau-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800">
 
+    <!-- Header Section -->
+    <header class="py-12 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-block p-2 px-4 mb-4 text-xs font-bold tracking-widest text-blue-600 uppercase bg-blue-100 rounded-full">
+                Data Visualization Excellence
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black mb-6 gradient-text">Sales Navigator Pro</h1>
+            <p class="text-xl md:text-2xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                הופכים נתונים גולמיים לתובנות עוצמתיות. המערכת שתעזור לכם לנווט את המכירות שלכם לעבר יעדים חדשים.
+            </p>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <main class="max-w-7xl mx-auto px-4 pb-16">
+        <div class="glass-card rounded-3xl p-4 md:p-8 mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="bar-chart-3" class="text-blue-600"></i>
+                    <h2 class="text-2xl font-bold">לוח בקרה אינטראקטיבי</h2>
+                </div>
+                <span class="flex items-center gap-2 text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    מחובר לנתוני אמת
+                </span>
+            </div>
+
+            <!-- Tableau Embed -->
+            <div class="tableauPlaceholder" id="viz1714550000000" style="position: relative">
+                <noscript>
+                    <a href="#">
+                        <img alt="Dashboard 1" src="https://public.tableau.com/static/images/Sa/Sales_17775953506950/Dashboard1/1_rss.png" style="border: none" />
+                    </a>
+                </noscript>
+                <object class="tableauViz" style="display:none;">
+                    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                    <param name="embed_code_version" value="3" />
+                    <param name="site_root" value="" />
+                    <param name="name" value="Sales_17775953506950/Dashboard1" />
+                    <param name="tabs" value="no" />
+                    <param name="toolbar" value="yes" />
+                    <param name="static_image" value="https://public.tableau.com/static/images/Sa/Sales_17775953506950/Dashboard1/1.png" />
+                    <param name="animate_transition" value="yes" />
+                    <param name="display_static_image" value="yes" />
+                    <param name="display_spinner" value="yes" />
+                    <param name="display_overlay" value="yes" />
+                    <param name="display_count" value="yes" />
+                    <param name="language" value="en-US" />
+                    <param name="origin" value="viz_share_link" />
+                </object>
+            </div>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div class="glass-card p-8 rounded-2xl transition-transform hover:-translate-y-2">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="trending-up" class="text-blue-600"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">זיהוי מגמות</h3>
+                <p class="text-slate-600">צפו בזמן אמת בשינויים בשוק והבינו לאן הרוח נושבת כדי להקדים את המתחרים.</p>
+            </div>
+            
+            <div class="glass-card p-8 rounded-2xl transition-transform hover:-translate-y-2 border-b-4 border-blue-500">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="target" class="text-purple-600"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">דיוק מקסימלי</h3>
+                <p class="text-slate-600">נתחו את ביצועי המכירות לפי קטגוריות, אזורים ותתי-מוצרים ברמת פירוט חסרת תקדים.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl transition-transform hover:-translate-y-2">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                    <i data-lucide="zap" class="text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">קבלת החלטות מהירה</h3>
+                <p class="text-slate-600">אל תנחשו – תדעו. המידע מוצג בצורה ויזואלית פשוטה שמאפשרת פעולה מיידית.</p>
+            </div>
+        </div>
+
+        <!-- Detailed Description Section -->
+        <section class="glass-card rounded-3xl p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full -mr-32 -mt-32 opacity-50"></div>
+            <div class="relative z-10">
+                <h2 class="text-3xl font-black mb-6">מה אנחנו רואים כאן?</h2>
+                <div class="prose prose-slate max-w-none">
+                    <p class="text-lg text-slate-700 mb-4 italic">
+                        "הנתונים הם הנפט החדש, אבל הוויזואליזציה היא הזיקוק שהופך אותם לאנרגיה."
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        התרשימים המוצגים בלוח הבקרה הזה מתוכננים לספק תמונה הוליסטית של מערך המכירות. תמצאו כאן:
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mt-1 shrink-0">1</span>
+                            <span><strong>מפות ביצועים:</strong> הבנה גיאוגרפית של המקומות בהם המכירות משגשגות לעומת אזורים הדורשים שיפור.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mt-1 shrink-0">2</span>
+                            <span><strong>ניתוח קטגוריות:</strong> השוואה ישירה בין קווי מוצרים שונים כדי להבין מי הם "כוכבי המכירות" שלכם.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mt-1 shrink-0">3</span>
+                            <span><strong>ציר זמן רווחיות:</strong> מעקב אחר רווחים לאורך זמן כדי לזהות עונתיות והזדמנויות צמיחה.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <p class="mb-4">נוצר עבור הדגמת יכולות ניתוח נתונים ו-BI</p>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-white transition-colors">GitHub</a>
+                <a href="#" class="hover:text-white transition-colors">Tableau Public</a>
+            </div>
+            <p class="text-xs border-t border-slate-800 pt-8 italic">
+                כל הזכויות שמורות &copy; 2024 - מבוסס על נתוני Tableau Public
+            </p>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        // Use window.onload to ensure all libraries (Lucide, Tableau) are fully loaded
+        window.onload = function() {
+            // Initialize Lucide icons safely
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            } else {
+                console.error("Lucide failed to load");
+            }
+
+            // Initialize Tableau Viz
+            var divElement = document.getElementById('viz1714550000000');
+            var vizElement = divElement.getElementsByTagName('object')[0];
+            
+            if (divElement.offsetWidth > 800) { 
+                vizElement.style.width = '100%'; 
+                vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px'; 
+            } else if (divElement.offsetWidth > 500) { 
+                vizElement.style.width = '100%'; 
+                vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px'; 
+            } else { 
+                vizElement.style.width = '100%'; 
+                vizElement.style.height = '1400px'; 
+            }
+            
+            var scriptElement = document.createElement('script');
+            scriptElement.src = 'https://public.tableau.com/scripts/viz:v1.js';
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        };
+    </script>
+</body>
+</html>
