@@ -6,8 +6,13 @@
     <title>Sales Navigator Pro | ניתוח מכירות חכם</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tableau Embedding API v3 (Modern & Reliable for GitHub Pages) -->
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+    
     <!-- Load Lucide icons library -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    
     <style>
         body {
             font-family: 'Heebo', sans-serif;
@@ -24,21 +29,24 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .tableau-container {
-            position: relative;
+        /* Ensure the tableau container has a visible area even before loading */
+        .viz-wrapper {
             width: 100%;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            overflow: hidden;
+            min-height: 600px;
+            background: #fff;
             border-radius: 1rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
         }
-        .tableau-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
+        tableau-viz {
             width: 100%;
-            height: 100%;
-            border: none;
+            height: 800px; /* Default height for desktop */
+        }
+        @media (max-width: 768px) {
+            tableau-viz {
+                height: 1200px; /* Taller height for mobile stacked views */
+            }
         }
     </style>
 </head>
@@ -60,144 +68,135 @@
     <!-- Dashboard Section -->
     <main class="max-w-7xl mx-auto px-4 pb-16">
         <div class="glass-card rounded-3xl p-4 md:p-8 mb-12">
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-6 gap-4">
                 <div class="flex items-center gap-3">
                     <i data-lucide="bar-chart-3" class="text-blue-600"></i>
-                    <h2 class="text-2xl font-bold">לוח בקרה אינטראקטיבי</h2>
+                    <h2 class="text-2xl font-bold text-center md:text-right">לוח בקרה אינטראקטיבי</h2>
                 </div>
-                <span class="flex items-center gap-2 text-sm text-green-600 bg-green-50 px-3 py-1 rounded-full">
+                <div class="flex items-center gap-2 text-sm text-green-600 bg-green-50 px-4 py-2 rounded-full border border-green-100">
                     <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                    מחובר לנתוני אמת
-                </span>
+                    מחובר לנתוני אמת - Tableau Public Live
+                </div>
             </div>
 
-            <!-- Tableau Embed -->
-            <div class="tableauPlaceholder" id="viz1714550000000" style="position: relative">
-                <noscript>
-                    <a href="#">
-                        <img alt="Dashboard 1" src="https://public.tableau.com/static/images/Sa/Sales_17775953506950/Dashboard1/1_rss.png" style="border: none" />
-                    </a>
-                </noscript>
-                <object class="tableauViz" style="display:none;">
-                    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
-                    <param name="embed_code_version" value="3" />
-                    <param name="site_root" value="" />
-                    <param name="name" value="Sales_17775953506950/Dashboard1" />
-                    <param name="tabs" value="no" />
-                    <param name="toolbar" value="yes" />
-                    <param name="static_image" value="https://public.tableau.com/static/images/Sa/Sales_17775953506950/Dashboard1/1.png" />
-                    <param name="animate_transition" value="yes" />
-                    <param name="display_static_image" value="yes" />
-                    <param name="display_spinner" value="yes" />
-                    <param name="display_overlay" value="yes" />
-                    <param name="display_count" value="yes" />
-                    <param name="language" value="en-US" />
-                    <param name="origin" value="viz_share_link" />
-                </object>
+            <!-- Modern Tableau Embed using API v3 -->
+            <div class="viz-wrapper shadow-inner bg-slate-50 border border-slate-200">
+                <tableau-viz id="tableauViz" 
+                    src="https://public.tableau.com/views/Sales_17775953506950/Dashboard1"
+                    device="desktop"
+                    hide-tabs
+                    toolbar="bottom">
+                </tableau-viz>
             </div>
+            
+            <p class="text-center text-xs text-slate-400 mt-4 italic">
+                *במידה והתרשים לא נטען, וודאו שאין חוסם פרסומות המונע טעינת סקריפטים חיצוניים.
+            </p>
         </div>
 
         <!-- Info Grid -->
         <div class="grid md:grid-cols-3 gap-8 mb-16">
-            <div class="glass-card p-8 rounded-2xl transition-transform hover:-translate-y-2">
-                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                    <i data-lucide="trending-up" class="text-blue-600"></i>
+            <div class="glass-card p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-2 group">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
+                    <i data-lucide="trending-up" class="text-blue-600 group-hover:text-white"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-3">זיהוי מגמות</h3>
-                <p class="text-slate-600">צפו בזמן אמת בשינויים בשוק והבינו לאן הרוח נושבת כדי להקדים את המתחרים.</p>
+                <p class="text-slate-600 leading-relaxed">צפו בזמן אמת בשינויים בשוק והבינו לאן הרוח נושבת כדי להקדים את המתחרים שלכם.</p>
             </div>
             
-            <div class="glass-card p-8 rounded-2xl transition-transform hover:-translate-y-2 border-b-4 border-blue-500">
-                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                    <i data-lucide="target" class="text-purple-600"></i>
+            <div class="glass-card p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-2 border-b-4 border-blue-500 group">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-purple-600 transition-colors">
+                    <i data-lucide="target" class="text-purple-600 group-hover:text-white"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-3">דיוק מקסימלי</h3>
-                <p class="text-slate-600">נתחו את ביצועי המכירות לפי קטגוריות, אזורים ותתי-מוצרים ברמת פירוט חסרת תקדים.</p>
+                <p class="text-slate-600 leading-relaxed">נתחו את ביצועי המכירות לפי קטגוריות, אזורים ותתי-מוצרים ברמת פירוט חסרת תקדים.</p>
             </div>
 
-            <div class="glass-card p-8 rounded-2xl transition-transform hover:-translate-y-2">
-                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                    <i data-lucide="zap" class="text-green-600"></i>
+            <div class="glass-card p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-2 group">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-600 transition-colors">
+                    <i data-lucide="zap" class="text-green-600 group-hover:text-white"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-3">קבלת החלטות מהירה</h3>
-                <p class="text-slate-600">אל תנחשו – תדעו. המידע מוצג בצורה ויזואלית פשוטה שמאפשרת פעולה מיידית.</p>
+                <p class="text-slate-600 leading-relaxed">אל תנחשו – תדעו. המידע מוצג בצורה ויזואלית פשוטה שמאפשרת פעולה עסקית מיידית.</p>
             </div>
         </div>
 
         <!-- Detailed Description Section -->
         <section class="glass-card rounded-3xl p-8 md:p-12 overflow-hidden relative">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full -mr-32 -mt-32 opacity-50"></div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-full -mr-32 -mt-32 opacity-40"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-purple-50 rounded-full -ml-24 -mb-24 opacity-40"></div>
+            
             <div class="relative z-10">
-                <h2 class="text-3xl font-black mb-6">מה אנחנו רואים כאן?</h2>
+                <h2 class="text-3xl font-black mb-6 flex items-center gap-2">
+                    <i data-lucide="info" class="text-blue-500"></i>
+                    מה אנחנו רואים כאן?
+                </h2>
                 <div class="prose prose-slate max-w-none">
-                    <p class="text-lg text-slate-700 mb-4 italic">
-                        "הנתונים הם הנפט החדש, אבל הוויזואליזציה היא הזיקוק שהופך אותם לאנרגיה."
+                    <p class="text-lg text-slate-700 mb-6 italic border-r-4 border-blue-200 pr-4">
+                        "הנתונים הם הנפט החדש, אבל הוויזואליזציה היא הזיקוק שהופך אותם לאנרגיה זמינה לעסק."
                     </p>
-                    <p class="text-slate-600 leading-relaxed mb-6">
-                        התרשימים המוצגים בלוח הבקרה הזה מתוכננים לספק תמונה הוליסטית של מערך המכירות. תמצאו כאן:
+                    <p class="text-slate-600 leading-relaxed mb-6 text-lg">
+                        התרשימים המוצגים בלוח הבקרה הזה מתוכננים לספק תמונה הוליסטית ומעמיקה של מערך המכירות בארגון:
                     </p>
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-3">
-                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mt-1 shrink-0">1</span>
-                            <span><strong>מפות ביצועים:</strong> הבנה גיאוגרפית של המקומות בהם המכירות משגשגות לעומת אזורים הדורשים שיפור.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mt-1 shrink-0">2</span>
-                            <span><strong>ניתוח קטגוריות:</strong> השוואה ישירה בין קווי מוצרים שונים כדי להבין מי הם "כוכבי המכירות" שלכם.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <span class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs mt-1 shrink-0">3</span>
-                            <span><strong>ציר זמן רווחיות:</strong> מעקב אחר רווחים לאורך זמן כדי לזהות עונתיות והזדמנויות צמיחה.</span>
-                        </li>
-                    </ul>
+                    <div class="grid md:grid-cols-1 gap-6">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/50 border border-white">
+                            <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold shrink-0 shadow-md">1</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">מפות ביצועים גיאוגרפיות</h4>
+                                <p class="text-slate-600 text-sm">הבנה מרחבית של המקומות בהם המכירות משגשגות לעומת אזורים הדורשים תשומת לב שיווקית מוגברת.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/50 border border-white">
+                            <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold shrink-0 shadow-md">2</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">ניתוח קטגוריות ותתי-מוצרים</h4>
+                                <p class="text-slate-600 text-sm">השוואה ישירה בין קווי מוצרים שונים כדי לזהות את "מנועי הצמיחה" ואת המוצרים שפחות תורמים לשורה התחתונה.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/50 border border-white">
+                            <span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold shrink-0 shadow-md">3</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">ציר זמן רווחיות ומגמות</h4>
+                                <p class="text-slate-600 text-sm">מעקב רציף אחר רווחים לאורך זמן המאפשר לזהות עונתיות, השפעת חגים ומגמות רב-שנתיות.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-12 px-4 text-center">
+    <footer class="bg-slate-900 text-slate-400 py-16 px-4 text-center">
         <div class="max-w-4xl mx-auto">
-            <p class="mb-4">נוצר עבור הדגמת יכולות ניתוח נתונים ו-BI</p>
-            <div class="flex justify-center gap-6 mb-8">
-                <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
-                <a href="#" class="hover:text-white transition-colors">GitHub</a>
-                <a href="#" class="hover:text-white transition-colors">Tableau Public</a>
+            <div class="flex justify-center mb-8">
+                <div class="w-16 h-1 bg-blue-600 rounded-full"></div>
             </div>
-            <p class="text-xs border-t border-slate-800 pt-8 italic">
-                כל הזכויות שמורות &copy; 2024 - מבוסס על נתוני Tableau Public
+            <p class="text-lg mb-6 text-slate-300">Sales Navigator Pro - Business Intelligence Hub</p>
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn</a>
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="github" class="w-4 h-4"></i> GitHub</a>
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i> Tableau</a>
+            </div>
+            <p class="text-xs border-t border-slate-800 pt-8 opacity-50 uppercase tracking-widest">
+                כל הזכויות שמורות &copy; 2024 | Powered by Tableau Embedding API v3
             </p>
         </div>
     </footer>
 
     <script type="text/javascript">
-        // Use window.onload to ensure all libraries (Lucide, Tableau) are fully loaded
-        window.onload = function() {
-            // Initialize Lucide icons safely
+        // Ensure Lucide icons load even if window.onload was already triggered
+        document.addEventListener('DOMContentLoaded', function() {
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();
-            } else {
-                console.error("Lucide failed to load");
             }
+        });
 
-            // Initialize Tableau Viz
-            var divElement = document.getElementById('viz1714550000000');
-            var vizElement = divElement.getElementsByTagName('object')[0];
-            
-            if (divElement.offsetWidth > 800) { 
-                vizElement.style.width = '100%'; 
-                vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px'; 
-            } else if (divElement.offsetWidth > 500) { 
-                vizElement.style.width = '100%'; 
-                vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px'; 
-            } else { 
-                vizElement.style.width = '100%'; 
-                vizElement.style.height = '1400px'; 
+        // Safe initialization for all elements
+        window.onload = function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
             }
-            
-            var scriptElement = document.createElement('script');
-            scriptElement.src = 'https://public.tableau.com/scripts/viz:v1.js';
-            vizElement.parentNode.insertBefore(scriptElement, vizElement);
         };
     </script>
 </body>
